@@ -1,0 +1,5 @@
+// node tools/look.mjs prefix "js" "js" ...: runs each script in the real page (T is the test hook) and takes a picture after each. Q=extra query, W, H
+import { open } from './shot.mjs';
+const [pre, ...js] = process.argv.slice(2), g = await open({ w: +(process.env.W || 1120), h: +(process.env.H || 630), query: 'test=1' + (process.env.Q ? '&' + process.env.Q : '') });
+await g.eval(`window.key=(k,d=1)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:k,key:k}));window.run=(n,m=1)=>{for(let i=0;i<n;i++)T.step(1/60,!!m&&i<n-1)};window.tap=(k,n=3)=>{key(k);run(1);key(k,0);run(n)};0`);
+let i = 0; for (const j of js) { try { const r = await g.eval(j); if (r !== undefined && r !== null) console.log(r); await g.shot(`${pre}${i++}.jpg`); } catch (e) { console.log(e.message.slice(0, 900)); } } const L = [...new Set(g.logs.filter(l => !/ReadPixels/.test(l)))]; if (L.length) console.log(L.join('\n').slice(0, 3000)); console.log(await g.eval('window.__err||"no errors"')); g.close(); setTimeout(() => process.exit(0), 300);

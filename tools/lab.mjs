@@ -1,0 +1,4 @@
+// node tools/lab.mjs prefix "js" "js" ...: runs each script in the lab page and takes a picture after each
+import { rmSync } from 'node:fs'; import { open } from './shot.mjs'; import { execSync } from 'node:child_process';
+const [pre, ...js] = process.argv.slice(2); execSync('node tools/build.mjs -q', { env: { ...process.env, ENTRY: 'tools/lab.js', OUT: 'lab' + process.pid + '.html' }, stdio: 'inherit' });
+const g = await open({ page: 'lab' + process.pid + '.html', w: +(process.env.W || 1120), h: +(process.env.H || 630) }); let i = 0; for (const j of js) try { console.log(await g.eval(j)); await g.shot(`${pre}${i++}.jpg`); } catch (e) { console.log(e.message.slice(0, 700)); } const Lg = [...new Set(g.logs.filter(l => !/ReadPixels/.test(l)))]; if (Lg.length) console.log(Lg.join('\n').slice(0, 2500)); g.close(); rmSync('lab' + process.pid + '.html'); setTimeout(() => process.exit(0), 300);

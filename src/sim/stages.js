@@ -6,7 +6,7 @@ import { sin, cos, PI, floor, hash1 } from '../core/math.js';
 const ladder = (P, x, y0, y1, w = 4, gap = 3, off = 3) => { let i = 0; for (let y = y0 + gap - 1; y < y1; y += gap, i++) P.plat(x + (i % 2 ? off : 0), y, w); return P; };
 export const STAGES = [
   {
-    id: 'quays', name: 'SALTPETRE QUAYS', line: 'Where the rain moved in and would not leave.', song: 'quays',
+    id: 'quays', name: 'SALTPETRE QUAYS', line: 'Where the rain moved in and would not leave.', song: 'quays', drift: ['dribble', 'dribble', 'brolly', 'kite'],
     theme: { mats: [0, { kind: K.ASHLAR, c: [.155, .185, .235], cover: C.MOSS }, { kind: K.SHINGLE, c: [.36, .10, .075] }, { kind: K.TIMBER, c: [.26, .15, .08] }, { kind: K.BRICK, c: [.27, .10, .075] }], back: [0, { kind: K.HOUSE, c: [.16, .135, .15], p: .42 }, { kind: K.BRICK, c: [.10, .065, .07], p: -1 }, { kind: K.HOUSE, c: [.10, .15, .17], p: .5 }, { kind: K.ASHLAR, c: [.055, .065, .085], p: -1 }], round: .16, rough: .07, wet: 1 },
     plat: 's_plank',
     build() {
@@ -29,11 +29,11 @@ export const STAGES = [
       // down again: the ropewalk, shut until somebody finds the switch
       P.fill(146, 0, 92, 13).fill(146, 13, 3, 3); P.carve(140, 5, 6, 26); P.steps(141, 25, 4, 0, -4, 5); P.back(150, 13, 34, 20, 3).fill(149, 30, 36, 2, 2).fill(149, 23, 3, 7, 4); P.lamp(154, 13); P.foe('dribble', 162, 13).foe('mopper', 168, 13).foe('sprink', 160, 29, { ny: -1 }); P.plat(152, 17, 6).plat(160, 20, 6).plat(168, 23, 6).plat(176, 26, 6).key(179, 27, 'rope').foe('dribble', 170, 24).foe('brolly', 172, 28); P.fill(183, 17, 3, 13, 4).door(183, 13, 2, 4, 'rope'); P.barrel(173, 13).barrel(175, 13).foe('dribble', 178, 13); P.crate(158, 13, 'fuse'); P.spark(153, 18, 4).spark(161, 21, 4).spark(169, 24, 4);
       P.lamp(189, 13).item('powder', 192, 13); P.fill(200, 13, 36, 0); P.water(232, 4, 4, 5); P.boss('crab', 222, 13, { x: 197, y: 12, w: 38, h: 19 });
-      return P;
+      P.ambush(22, 33, 13, 27, 'powder', [['dribble', 4]], [['brolly', 3], ['dribble', 2]]).ambush(108, 33, 28, 50, 'fuse', [['dribble', 3], ['kite', 2]], [['brolly', 3], ['mopper', 1]]).ambush(149, 34, 12, 30, 'finale', [['mopper', 2], ['dribble', 2]], [['brolly', 4]]); return P;
     },
   },
   {
-    id: 'cisterns', name: 'THE CISTERNS', line: 'All the rain has to go somewhere. It goes here.', song: 'cisterns',
+    id: 'cisterns', name: 'THE CISTERNS', line: 'All the rain has to go somewhere. It goes here.', song: 'cisterns', drift: ['dribble', 'dribble', 'brolly', 'mopper'],
     theme: { mats: [0, { kind: K.BRICK, c: [.12, .19, .17], cover: C.MOSS }, { kind: K.IRON, c: [.17, .13, .09] }, { kind: K.GLAZED, c: [.07, .26, .27], cover: C.WET }, { kind: K.ASHLAR, c: [.16, .19, .18] }], back: [0, { kind: K.BRICK, c: [.045, .075, .075], p: -1 }, { kind: K.GLAZED, c: [.035, .095, .11], p: -1 }, { kind: K.IRON, c: [.075, .06, .045], p: -1 }, { kind: K.ASHLAR, c: [.05, .065, .07], p: -1 }], round: .18, rough: .06, wet: 1 },
     plat: 's_grate',
     build() {
@@ -76,7 +76,7 @@ export const STAGES = [
     },
   },
   {
-    id: 'sporewood', name: 'THE SPOREWOOD', line: 'It used to be a park.', song: 'sporewood',
+    id: 'sporewood', name: 'THE SPOREWOOD', line: 'It used to be a park.', song: 'sporewood', drift: ['puff', 'slug', 'dribble', 'kite'],
     theme: { mats: [0, { kind: K.SOIL, c: [.115, .085, .10], cover: C.SPORE }, { kind: K.TIMBER, c: [.17, .10, .085] }, { kind: K.SOIL, c: [.16, .11, .13], cover: C.MOSS }, { kind: K.ASHLAR, c: [.18, .17, .22], cover: C.MOSS }], back: [0, { kind: K.SOIL, c: [.045, .035, .055], p: -1 }, { kind: K.TIMBER, c: [.075, .045, .045], p: -1 }, { kind: K.ASHLAR, c: [.06, .06, .085], p: .3 }], round: .34, rough: .20, wet: .5 },
     plat: 's_fungus',
     build() {
@@ -92,11 +92,11 @@ export const STAGES = [
       P.carve(83, 9, 5, 14, 1).carve(83, 6, 52, 7, 1).carve(131, 6, 5, 16, 1).plat(83, 18, 3).plat(85, 14, 3).plat(83, 10, 3).plat(131, 9, 3).plat(133, 12, 3).plat(131, 15, 3).plat(133, 18, 3).plat(83, 21, 5).plat(131, gy(131) - 1, 5); P.water(96, 6, 9, 0); P.fill(96, 6, 4, 2).fill(108, 6, 5, 2).fill(119, 6, 3, 3); P.foe('slug', 92, 6).foe('slug', 102, 6).foe('sprink', 105, 12, { ny: -1 }).foe('sprink', 116, 12, { ny: -1 }).foe('puff', 112, 9).foe('snuff', 125, 6).thorns(101, 6, 5).spark(90, 7, 4).spark(109, 9, 3).spark(122, 7, 4).item('fountain', 116, 6); P.crack(93, 3, 3, 3).carve(88, 1, 13, 2, 1).carve(93, 1, 3, 3, 1).jar(98, 1).spark(89, 1, 3);
       // the bandstand and the way to the pond
       P.lamp(139, gy(139)); on('mopper', 143); on('puff', 147); on('peg', 150); P.fill(152, 30, 16, 2, 4).back(153, gy(152), 14, 12, 3).plat(147, 26, 5).foe('mopper', 158, 32).foe('dribble', 163, 32).spark(154, 33, 6).item('fuse', 160, 33); P.pad(145, gy(145), 1.5, 30); P.plat(168, 34, 5).plat(160, 37, 5).plat(150, 40, 6).plat(140, 43, 6).jar(142, 44).foe('kite', 156, 44); on('snuff', 162); P.fill(172, 24, 3, 30, 2).fill(172, 20, 3, 4, 2).door(172, 20, 3, 4, 'moon'); P.fill(175, 0, 51, 20); P.fill(224, 20, 2, 54, 2);
-      P.lamp(178, 20).item('powder', 180, 20); P.boss('toad', 210, 20, { x: 184, y: 19, w: 40, h: 19 }); return P;
+      P.lamp(178, 20).item('powder', 180, 20); P.boss('toad', 210, 20, { x: 184, y: 19, w: 40, h: 19 }); P.ambush(4, 34, 19, 34, 'powder', [['slug', 3], ['puff', 2]], [['puff', 3], ['dribble', 3]]).ambush(92, 36, 21, 40, 'fuse', [['kite', 3], ['slug', 2]], [['puff', 4], ['snuff', 1]]); return P;
     },
   },
   {
-    id: 'fair', name: 'THE COLD FAIR', line: 'Closed for the season. It has been a long season.', song: 'fair',
+    id: 'fair', name: 'THE COLD FAIR', line: 'Closed for the season. It has been a long season.', song: 'fair', drift: ['skate', 'skate', 'brolly', 'kite'],
     theme: { mats: [0, { kind: K.ICE, c: [.24, .37, .48], cover: C.SNOW }, { kind: K.STRIPE, c: [.42, .10, .13] }, { kind: K.TIMBER, c: [.24, .16, .14], cover: C.SNOW }, { kind: K.ASHLAR, c: [.22, .26, .36], cover: C.SNOW }], back: [0, { kind: K.STRIPE, c: [.17, .055, .10], p: -1 }, { kind: K.TIMBER, c: [.075, .055, .075], p: -1 }, { kind: K.ICE, c: [.05, .09, .14], p: -1 }, { kind: K.HOUSE, c: [.13, .11, .17], p: .6 }], round: .22, rough: .10, wet: .35 },
     plat: 's_rail', mover: 's_plank',
     build() {
@@ -112,11 +112,11 @@ export const STAGES = [
       // the helter-skelter: a striped tower, up and round and out of the top
       P.fill(164, 0, 40, 16).fill(164, 16, 3, 24, 2).fill(181, 16, 3, 21, 2).fill(164, 40, 20, 2, 2).fill(168, 42, 12, 2, 2).fill(171, 44, 6, 2, 2).carve(164, 16, 3, 5, 1).back(167, 16, 14, 24, 1).lamp(161, 16); P.plat(167, 19, 5).plat(175, 22, 6).plat(167, 25, 5).plat(175, 28, 6).plat(167, 31, 5).plat(175, 34, 6); P.foe('peg', 172, 16).foe('dribble', 177, 23).foe('sprink', 174, 39, { ny: -1 }).foe('brolly', 172, 32).foe('dribble', 169, 32).spark(168, 20, 3).spark(176, 23, 4).spark(168, 26, 3).spark(176, 29, 4).crate(179, 28, 'fuse').carve(181, 34, 3, 3, 1); P.fill(181, 33, 5, 1, 2); P.crack(164, 34, 3, 3).plat(156, 34, 8).plat(148, 37, 5).plat(140, 39, 5).jar(142, 40).spark(157, 35, 5).plat(167, 34, 4).foe('kite', 152, 42);
       P.plat(188, 30, 5).plat(194, 26, 5).plat(188, 22, 5).plat(195, 19, 5).foe('kite', 196, 34).foe('skate', 192, 16).foe('iron', 198, 16).spark(189, 31, 3).spark(195, 27, 3).spark(189, 23, 3).crate(187, 16).crate(186, 16, 'powder').crate(186, 17);
-      P.fill(204, 0, 48, 16).fill(250, 16, 2, 50, 4).lamp(204, 16).item('powder', 206, 16); P.boss('carousel', 231, 16, { x: 210, y: 15, w: 40, h: 19 }); return P;
+      P.fill(204, 0, 48, 16).fill(250, 16, 2, 50, 4).lamp(204, 16).item('powder', 206, 16); P.boss('carousel', 231, 16, { x: 210, y: 15, w: 40, h: 19 }); P.ambush(4, 36, 14, 26, 'powder', [['skate', 4]], [['kite', 2], ['skate', 3]]).ambush(110, 34, 15, 28, 'fuse', [['skate', 3], ['brolly', 2]], [['snuff', 1], ['peg', 2]], [['skate', 5]]); return P;
     },
   },
   {
-    id: 'wringer', name: 'THE WRINGER', line: 'Where the weather is made. Mind your sleeves.', song: 'wringer',
+    id: 'wringer', name: 'THE WRINGER', line: 'Where the weather is made. Mind your sleeves.', song: 'wringer', drift: ['peg', 'dribble', 'brolly', 'mopper'],
     theme: { mats: [0, { kind: K.IRON, c: [.17, .15, .16] }, { kind: K.GLAZED, c: [.24, .27, .30] }, { kind: K.IRON, c: [.28, .12, .07] }, { kind: K.TIMBER, c: [.20, .13, .09] }], back: [0, { kind: K.IRON, c: [.06, .055, .07], p: -1 }, { kind: K.GLAZED, c: [.075, .09, .11], p: .35 }, { kind: K.BRICK, c: [.09, .05, .05], p: -1 }], round: .10, rough: .03, wet: .6 },
     plat: 's_grate', mover: 's_lift',
     build() {
@@ -133,7 +133,7 @@ export const STAGES = [
       // the mangle: a last corridor with everything in it
       P.carve(127, 70, 50, 9, 1).door(127, 70, 2, 4, 'roof').fill(127, 74, 2, 5).lamp(131, 70); P.plat(121, 70, 6); P.fill(135, 77, 40, 2, 3).press(138, 77, 3, 7, { per: 2.6 }).press(156, 77, 3, 7, { per: 2.6, ph: 1.3 }).belt(136, 69, 16, -4).belt(154, 69, 14, 4).jet(147, 70, 6, { per: 2.6 }).foe('peg', 144, 70).foe('iron', 152, 70).foe('snuff', 164, 70).foe('dribble', 168, 70).foe('peg', 170, 70).spark(142, 71, 4).spark(160, 71, 4).item('fuse', 166, 70); P.carve(172, 70, 6, 11, 1).plat(172, 73, 3).plat(175, 76, 3).plat(172, 79, 3);
       // the roof
-      P.carve(0, 81, 226, 19).carve(172, 78, 6, 4).fill(0, 79, 172, 2, 1).fill(170, 79, 2, 3, 1); P.back(172, 70, 6, 9, 1); P.lamp(181, 81).item('powder', 184, 81).item('finale', 186, 81); P.boss('blanket', 206, 81, { x: 188, y: 80, w: 37, h: 18.9 }); P.fill(225, 81, 1, 19, 1); return P;
+      P.carve(0, 81, 226, 19).carve(172, 78, 6, 4).fill(0, 79, 172, 2, 1).fill(170, 79, 2, 3, 1); P.back(172, 70, 6, 9, 1); P.lamp(181, 81).item('powder', 184, 81).item('finale', 186, 81); P.boss('blanket', 206, 81, { x: 188, y: 80, w: 37, h: 18.9 }); P.fill(225, 81, 1, 19, 1); P.ambush(38, 34, 13, 28, 'powder', [['peg', 2], ['dribble', 3]], [['iron', 1], ['brolly', 3]]).ambush(141, 34, 69, 78, 'finale', [['dribble', 4]], [['peg', 3], ['mopper', 2]]); return P;
     },
   },
 ];

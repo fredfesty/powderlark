@@ -38,5 +38,5 @@ const VIEW = {
   },
 };
 const hash = n => (sin(n * 12.9898) * 43758.5453 % 1 + 1) % 1 > .5;
-export function drawBoss(S, w, b, T, dt) { const m = S.memo('boss', b.x, b.y); VIEW[b.k](S, w, b, T, { flash: min(1, b.flash) * .55, vx: m.vx, vy: m.vy, seed: .3 }, dt); }
+export function drawBoss(S, w, b, T, dt) { const m = S.memo('boss', b.x, b.y); VIEW[b.k](S, w, b, T, { flash: min(1, b.flash) * .26, vx: m.vx, vy: m.vy, seed: .3 }, dt); }
 void smooth; void damp;

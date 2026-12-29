@@ -2,7 +2,7 @@
 import { Grid } from './body.js';
 import { max, min, floor } from '../core/math.js';
 export class Plan {
-  constructor(W, H, o = {}) { this.G = new Grid(W, H); this.W = W; this.H = H; this.ents = []; this.lamps = []; this.jars = 0; this.signs = []; this.deco = []; this.doors = []; this.start = [4, 4]; if (o.solid) this.G.t.fill(o.solid); }
+  constructor(W, H, o = {}) { this.G = new Grid(W, H); this.W = W; this.H = H; this.ents = []; this.lamps = []; this.jars = 0; this.signs = []; this.deco = []; this.doors = []; this.ambushes = []; this.start = [4, 4]; if (o.solid) this.G.t.fill(o.solid); }
   each(x, y, w, h, f) { for (let j = max(0, y); j < min(this.H, y + h); j++) for (let i = max(0, x); i < min(this.W, x + w); i++) f(j * this.W + i, i, j); return this; }
   fill(x, y, w, h, m = 1) { return this.each(x, y, w, h, k => { this.G.t[k] = m; }); }
   carve(x, y, w, h, back = 0) { return this.each(x, y, w, h, k => { this.G.t[k] = 0; if (back) this.G.b[k] = back; }); }
@@ -34,6 +34,7 @@ export class Plan {
   water(x, y, w, h, o = {}) { this.G.water.push({ x, y, w, h, ...o }); return this; }
   sign(x, y, s) { return this.add('sign', x + .5, y, { s }); }
   prop(m, x, y, z = -1.8, o = {}) { this.deco.push({ m, x, y, z, ...o }); return this; }
+  ambush(x, w, y0, y1, it, ...waves) { this.ambushes.push({ x, w, y0, y1, it, waves }); return this; }
   boss(k, x, y, arena) { this.bossAt = { k, x, y, arena }; return this; }
   // put a floor under a point: used by the scatterers
   floorAt(x, y) { x = floor(x); y = floor(y); while (y > 0 && !this.G.t[y * this.W + x]) y--; return y + 1; }

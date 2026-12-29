@@ -46,6 +46,7 @@ function pause() { if (G.state !== 'play' || W.over || W.done) return; go('pause
 // ---------------------------------------------------------------- short lessons
 const tip = (k, f, L = 7) => { if (G.seen[k] || G.tip) return; G.seen[k] = 1; store.set('seen', G.seen); G.tip = { s: f(input.names()), t: 0, L }; };
 function lessons() {
+  G.wetT = W.p.wet ? (G.wetT || 0) + DT : 0; if (G.wetT > .5 && (!G.seen.swim || G.wetT > 7) && !G.tip) { G.wetT = .5; G.seen.swim = 0; tip('swim', q => [[q.j, 'tap again and again to swim up and out']], 6); }
   const p = W.p, n = Object.values(p.lv).filter(v => v).length; if (n > 1) tip('swap', q => [[q.w, 'change fireworks']]); if (p.fin > 0 && W.foes.filter(f => f.awake && !f.hide).length > 3 && W.t > 20) tip('fin', q => [[q.s, 'the Finale: everything at once']]); if (W.t % .5 < DT) { const c = W.things.find(t => t.k === 'crack' && !t.gone && hypot(clamp(p.x, t.x, t.x + t.w) - p.x, clamp(p.y + 1, t.y, t.y + t.h) - p.y - 1) < 4); if (c) tip('crack', q => [[q.k, 'Grumble goes through cracked walls']]); if (W.foes.some(f => f.k === 'snuff' && f.awake && abs(f.x - p.x) < 9 && abs(f.y - p.y) < 3)) tip('snuff', q => [[q.k, 'knocks a snuffer flat'], ['', 'or get behind it']]); }
 }
 // ---------------------------------------------------------------- playing

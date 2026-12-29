@@ -29,7 +29,7 @@ export const STAGES = [
       // down again: the ropewalk, shut until somebody finds the switch
       P.fill(146, 0, 92, 13).fill(146, 13, 3, 3); P.carve(140, 5, 6, 26); P.steps(141, 25, 4, 0, -4, 5); P.back(150, 13, 34, 20, 3).fill(149, 30, 36, 2, 2).fill(149, 23, 3, 7, 4); P.lamp(154, 13); P.foe('dribble', 162, 13).foe('mopper', 168, 13).foe('sprink', 160, 29, { ny: -1 }); P.plat(152, 17, 6).plat(160, 20, 6).plat(168, 23, 6).plat(176, 26, 6).key(179, 27, 'rope').foe('dribble', 170, 24).foe('brolly', 172, 28); P.fill(183, 17, 3, 13, 4).door(183, 13, 2, 4, 'rope'); P.barrel(173, 13).barrel(175, 13).foe('dribble', 178, 13); P.crate(158, 13, 'fuse'); P.spark(153, 18, 4).spark(161, 21, 4).spark(169, 24, 4);
       P.lamp(189, 13).item('powder', 192, 13); P.fill(200, 13, 36, 0); P.water(232, 4, 4, 5); P.boss('crab', 222, 13, { x: 197, y: 12, w: 38, h: 19 });
-      P.ambush(22, 33, 13, 27, 'powder', [['dribble', 4]], [['brolly', 3], ['dribble', 2]]).ambush(108, 33, 28, 50, 'fuse', [['dribble', 3], ['kite', 2]], [['brolly', 3], ['mopper', 1]]).ambush(149, 34, 12, 30, 'finale', [['mopper', 2], ['dribble', 2]], [['brolly', 4]]); return P;
+      P.ambush(6, 33, 13, 27, 'powder', [['dribble', 4]], [['brolly', 3], ['dribble', 2]]).ambush(108, 33, 28, 50, 'fuse', [['dribble', 3], ['kite', 2]], [['brolly', 3], ['mopper', 1]]).ambush(149, 34, 12, 30, 'finale', [['mopper', 2], ['dribble', 2]], [['brolly', 4]]); return P;
     },
   },
   {

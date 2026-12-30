@@ -26,7 +26,7 @@ export function stepBody(G, p, I, dt, ev = null) {
   // running
   const mv = I.hold && p.ground ? 0 : I.x, top = (w ? 7 : RUN) * mv, over = abs(p.vx) > RUN + .1 && sign(p.vx) === sign(mv || p.vx), a = (over ? (p.ground ? 60 : 16) : ice ? 16 : p.ground ? 95 : p.jet > 0 ? 22 : 62) * dt; p.vx = p.vx < top ? min(top, p.vx + a) : max(top, p.vx - a);
   // jumping, swimming, falling
-  if (p.jb > 0 && I.y < 0 && p.ground && p.on === 'plat') { p.drop = .22; p.ground = false; p.jb = 0; p.coy = 0; } else if (p.jb > 0 && (p.coy > 0 || w)) { p.vy = w && !(p.y + 1.5 > w.y + w.h) ? 9.5 : JUMP; p.jb = 0; p.coy = 0; p.ground = false; p.held = true; if (ev) ev.push({ e: w ? 'swim' : 'jump', x: p.x, y: p.y }); }
+  if (p.jb > 0 && I.y < 0 && p.ground && p.on === 'plat') { p.drop = .22; p.ground = false; p.jb = 0; p.coy = 0; } else if (p.jb > 0 && (p.coy > 0 || w)) { p.vy = w ? (p.y + 2.3 > w.y + w.h ? 22 : 9.5) : JUMP; p.jb = 0; p.coy = 0; p.ground = false; p.held = !w; if (ev) ev.push({ e: w ? 'swim' : 'jump', x: p.x, y: p.y }); }
   if (p.held && !I.jump) { p.held = false; if (p.vy > 8 && p.jet <= 0) p.vy = 8; } if (p.vy <= 0) p.held = false;
   // the Kick: Grumble goes off and you go the other way
   if (I.K && p.kicks > 0 && p.kcd <= 0) {

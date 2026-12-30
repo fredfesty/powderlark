@@ -14,7 +14,7 @@ export const STAGES = [
       // the front: quay, first houses, the way down to the water
       P.fill(0, 0, 40, 14).fill(0, 14, 2, 44); P.lamp(8, 14).sign(12, 14, 'move').crate(17, 14).crate(18, 14, 'fuse').crate(18, 15).foe('dribble', 24, 14).foe('dribble', 30, 14, { face: -1 }).spark(20, 17, 4);
       P.back(22, 14, 17, 14, 1).fill(21, 28, 19, 2, 2).fill(24, 30, 13, 1, 2).fill(28, 31, 5, 1, 2); ladder(P, 24, 15, 28, 5, 3, 7); P.carve(37, 28, 3, 2); P.plat(37, 27, 3); P.item('candle', 27, 21).foe('brolly', 30, 24).sign(20, 14, 'aim').spark(24, 32, 3).spark(33, 32, 3); P.prop('s_chimney', 26, 30, -1.4); P.jar(2, 33); P.fill(2, 32, 3, 1, 1); P.steps(8, 31, 2, 7, 0, 3);
-      P.water(40, 4, 14, sea - 4).fill(40, 0, 14, 4); P.steps(42, 12, 3, 4, 0, 2); P.foe('brolly', 47, 20).arc(41, 14, 5, 12, 1);
+      P.water(40, 4, 14, sea - 4).fill(40, 0, 14, 4); P.plat(40, 9, 2); P.steps(42, 12, 3, 4, 0, 2); P.foe('brolly', 47, 20).arc(41, 14, 5, 12, 1);
       // undercroft: flooded cellars under the warehouse, for the curious
       P.fill(54, 0, 46, 14); P.carve(52, 5, 34, 6, 4).carve(86, 5, 9, 5, 4).water(54, 4, 14, 5).fill(66, 5, 20, 2); P.carve(88, 8, 5, 6, 4); P.plat(88, 10, 5).plat(88, 13, 5); P.foe('slug', 70, 7).foe('slug', 78, 7).foe('sprink', 75, 10, { ny: -1 }).item('powder', 83, 7).spark(56, 6, 5, 2).spark(71, 8, 5); P.crack(93, 5, 1, 3).carve(94, 5, 5, 4, 4).jar(97, 5).barrel(91, 5);
       // the warehouse
